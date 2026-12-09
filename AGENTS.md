@@ -12,7 +12,7 @@
 ## Code Quality Standards
 
 ### Critical Rules
-- **NO code duplication** - Define entities (types/schemas/interfaces) AND functions in ONE place only
+- **No code duplication** - Define entities (types/schemas/interfaces) and functions in one place only
 - **Shared types in shared/** - All API contracts live in `shared/types.ts`
 - **Import types correctly** - Use `import type {}` for type-only imports, not `import { type ... }`
 - **Max 200 lines per file** - Break up larger modules
@@ -102,7 +102,7 @@ backend/src/
   db/              # SQLite schema
 
 shared/
-  types.ts         # ALL shared types/schemas
+  types.ts         # All shared types/schemas
   constants/       # Shared constants
   settings-schema.ts
 ```
@@ -123,7 +123,7 @@ shared/
 - **api.ts** - Backend API client (all endpoints)
 - **usePlaylist.ts** - Main playlist generation hook
 - **useSettings.ts** - Settings management hook
-- **useApp.ts** - Global app state (AppContext)
+- **AppContext.tsx** - Global app state (`useApp` hook)
 
 ## Music Assistant Integration
 
@@ -173,7 +173,7 @@ if (err !== undefined) {
 
 ### Track Initialisation
 ```typescript
-// ALL tracks MUST start with matching: true
+// All tracks must start with matching: true
 const tracks: TrackMatch[] = suggestions.map(s => ({
   suggestion: s,
   matched: false,
